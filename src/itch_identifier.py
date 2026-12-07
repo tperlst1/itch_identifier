@@ -49,7 +49,7 @@ class ItchIdentifier:
     def __init__(
         self,
         model_path="models/best.pt",
-        device="cpu",
+        device="0",
         distance_estimator=None,
     ):
 
@@ -86,9 +86,10 @@ class ItchIdentifier:
         dataset,
         epochs=100,
         image_size=640,
-        batch_size=16,
+        batch_size=4,
+        workers=1,
         output_dir="runs/itch_identifier",
-        device="cpu",
+        device="0",
     ):
 
         dataset_path = Path(dataset).resolve()
@@ -527,6 +528,15 @@ class ItchIdentifier:
 
                 if display_video:
 
+                    import os
+
+                    print("DISPLAY:", os.environ.get("DISPLAY"))
+                    print("XAUTHORITY:", os.environ.get("XAUTHORITY"))
+                    print("OpenCV:", cv2.__version__)
+                    print("OpenCV path:", cv2.__file__)
+                    print("Thread:", 
+                    __import__("threading").current_thread().name)
+                    
                     cv2.imshow(
                         "Itch Identifier",
                         annotated_frame

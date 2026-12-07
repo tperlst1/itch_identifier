@@ -47,7 +47,7 @@ def main():
 
     device = os.getenv(
         "ITCH_DEVICE",
-        "cpu"
+        "0"
     )
 
     camera = os.getenv(
