@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parent
 
 def main():
 
-    model_path = ROOT / "models" / "best.pt"
+    model_path = ROOT / "models" / "best.engine"
 
     calibration_path = (
         ROOT / "models" / "ground_calibration.npz"
@@ -98,8 +98,7 @@ def main():
 
     application = ItchIdentifier(
         model_path=model_path,
-        device=device,
-        distance_estimator=distance_estimator,
+        device=device
     )
 
     logger.info(
