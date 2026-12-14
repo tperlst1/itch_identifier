@@ -7,12 +7,12 @@ import numpy as np
 # measured from your actual camera image.
 
 image_points = np.array([
-    [180, 420],
-    [460, 420],
-    [120, 320],
-    [520, 320],
-    [60, 240],
-    [580, 240]
+    [33, 461],
+    [590, 470],
+    [85, 230],
+    [560, 233],
+    [121, 54],
+    [544, 53]
 ], dtype=np.float32)
 
 # Corresponding measured ground coordinates in meters.
@@ -39,7 +39,7 @@ if homography is None:
 
 # Save calibration.
 np.savez(
-    "models/ground_calibration.npz",
+    "/home/jetson_labs/itch_identifier/models/ground_calibration.npz",
     homography=homography
 )
 
