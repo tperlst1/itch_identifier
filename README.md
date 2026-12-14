@@ -404,9 +404,17 @@ Users should avoid approaching unidentified or
 potentially hazardous plants regardless of the
 application's output.
 
+## Video Demo
+
+Here is a brief video demonstration of the application; please note that this is a developing prototype.
+
+https://github.com/user-attachments/assets/a8650bd4-6cb9-4bef-9288-9bec91d05df3
+
 ## License
 
 Add an appropriate project license before distributing
 this application.
 
 Verify the Roboflow dataset licensing terms separately.
+
+
