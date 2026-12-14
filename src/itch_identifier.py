@@ -21,7 +21,7 @@ from pathlib import Path
 from ultralytics import YOLO
 
 from src import frontend
-
+from src.distance_estimator import DistanceEstimator
 
 logging.basicConfig(
     level=logging.INFO,
@@ -50,12 +50,13 @@ class ItchIdentifier:
         self,
         model_path="models/best.pt",
         device="0",
-        distance_estimator=None,
     ):
 
         self.model_path = Path(model_path)
         self.device = device
-        self.distance_estimator = distance_estimator
+        self.distance_estimator = DistanceEstimator(
+            calibration_file="/home/jetson_labs/itch_identifier/models/ground_calibration.npz"
+        )
 
         self.paused = False
         self.frame_number = 0
@@ -280,32 +281,11 @@ class ItchIdentifier:
 
     def distance(self, frame, detections):
 
-        if self.distance_estimator is None:
-            return detections
-
         for plant in detections:
 
-            if plant.get("hazard") != "dangerous":
-                plant["distance_m"] = None
-                continue
-
             try:
-
                 estimator = self.distance_estimator
-
-                if hasattr(estimator, "estimate"):
-                    value = estimator.estimate(
-                        plant["bbox"]
-                    )
-                elif callable(estimator):
-                    value = estimator(
-                        plant["bbox"]
-                    )
-                else:
-                    raise TypeError(
-                        "Distance estimator must implement "
-                        "estimate(bbox) or be callable."
-                    )
+                value = estimator.estimate(plant["bbox"])
 
                 if value is None:
                     plant["distance_m"] = None
@@ -320,12 +300,8 @@ class ItchIdentifier:
                 plant["distance_m"] = value
 
             except Exception:
-
                 plant["distance_m"] = None
-
-                logger.exception(
-                    "Distance estimation failed."
-                )
+                logger.exception("Distance estimation failed.")
 
         return detections
 
@@ -529,13 +505,6 @@ class ItchIdentifier:
                 if display_video:
 
                     import os
-
-                    print("DISPLAY:", os.environ.get("DISPLAY"))
-                    print("XAUTHORITY:", os.environ.get("XAUTHORITY"))
-                    print("OpenCV:", cv2.__version__)
-                    print("OpenCV path:", cv2.__file__)
-                    print("Thread:", 
-                    __import__("threading").current_thread().name)
                     
                     cv2.imshow(
                         "Itch Identifier",

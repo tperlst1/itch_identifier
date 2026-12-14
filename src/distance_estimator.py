@@ -13,12 +13,11 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-
 class DistanceEstimator:
 
     def __init__(
         self,
-        calibration_file="models/ground_calibration.npz"
+        calibration_file="/home/jetson_labs/itch_identifier/models/ground_calibration.npz"
     ):
 
         calibration_path = Path(calibration_file)
