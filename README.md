@@ -101,11 +101,19 @@ macOS/Linux:
 source venv/bin/activate
 ```
 
-Install dependencies:
+First, install non-ultralytics dependencies:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
+
+Then, install ultralytics:
+
+```bash
+python -m pip install --no-deps "ultralytics>=8.3.0"
+```
+
+
 
 ## Dataset
 
