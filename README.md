@@ -73,7 +73,7 @@ artifacts and may be stored locally rather than committed.
 
 ## Installation
 
-Docker Image Used: nvcr.io/nvidia/l4t-ml:r36.2.0-py3
+Docker Container Image Name: nvcr.io/nvidia/l4t-ml:r36.2.0-py3
 
 Clone the repository:
 
