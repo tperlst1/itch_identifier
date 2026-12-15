@@ -423,5 +423,5 @@ Verify the Roboflow dataset licensing terms separately.
 Video Demo Plant Pictures:
 - John, H. (2020, March 14). Mayapple. Illinois Wildflowers. https://www.illinoiswildflowers.info/woodland/plants/mayapple.htm 
 - Melissa, P. (Ed.). (2026, November 15). Water hemlock. Britannica. https://www.britannica.com/plant/water-hemlock
-All
-
+Dataset and Associated Project:
+- V2, A. I. M. (2023, June). Object Detection Model for Identification of Poisonous Plants in the Chesapeake Bay Watershed Dataset. Roboflow Universe. Retrieved from https://universe.roboflow.com/ai-model-v2/object-detection-model-for-identification-of-poisonous-plants-in-the-chesapeake-bay-watershed-p8o4b
