@@ -420,6 +420,9 @@ this application.
 Verify the Roboflow dataset licensing terms separately.
 
 # References
+
+ChatGPT assisted with code development, troubleshooting, and integration.
+
 Video Demo Plant Pictures:
 - John, H. (2020, March 14). Mayapple. Illinois Wildflowers. https://www.illinoiswildflowers.info/woodland/plants/mayapple.htm 
 - Melissa, P. (Ed.). (2026, November 15). Water hemlock. Britannica. https://www.britannica.com/plant/water-hemlock
